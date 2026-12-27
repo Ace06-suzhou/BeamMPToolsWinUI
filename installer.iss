@@ -1,6 +1,6 @@
 
 #define MyAppName "BeamMPTools"
-#define MyAppVersion "1.0.1"
+#define MyAppVersion "1.0.2"
 #define MyAppPublisher "BeamMPTools Project"
 #define MyAppExeName "BeamMPTools.App.exe"
 #define PublishDir AddBackslash(SourcePath) + "src\BeamMPTools.App\bin\Release\Publish"
