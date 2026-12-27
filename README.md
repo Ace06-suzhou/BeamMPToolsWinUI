@@ -1,47 +1,55 @@
 # BeamMPTools
-<img width="512" height="512" alt="app" src="https://github.com/Ace06-suzhou/BeamMPToolsWinUI/blob/master/src/LOGO/logo.png" />
-CN ver :[READMEZHCN.md](https://github.com/Ace06-suzhou/BeamMPToolsWinUI/blob/master/READMEZHCN.md)
+
+<img width="512" height="512" alt="BeamMPTools logo" src="https://github.com/Ace06-suzhou/BeamMPToolsWinUI/blob/master/src/LOGO/logo.png" />
+
+CN ver: [READMEZHCN.md](https://github.com/Ace06-suzhou/BeamMPToolsWinUI/blob/master/READMEZHCN.md)
 
 **A lightweight Windows toolkit for BeamNG.drive and BeamMP.**
 
-BeamMPTools is a Windows desktop utility designed to simplify BeamNG.drive and BeamMP environment detection, launcher installation, updates, and game launching.
+BeamMPTools is a Windows desktop utility that simplifies BeamNG.drive and BeamMP environment detection, BeamMP Launcher installation and updates, mod-package preparation, and game launching.
 
-Built with **C# and WinUI 3**, BeamMPTools uses the native Windows Fluent Design System and supports the system's light and dark appearance modes.
+Built with **C# and WinUI 3**, BeamMPTools uses the native Windows Fluent Design System and follows the system's light and dark appearance settings.
 
 ## Features
 
 - **Automatic Environment Detection**
   - Detect installed BeamNG.drive installations.
   - Locate existing BeamMP Launcher installations.
-  - Identify relevant game and launcher directories.
+  - Identify the relevant game, launcher, and user-data directories.
 
 - **BeamMP Launcher Installation and Updates**
   - Install or update the BeamMP Launcher.
-  - Choose between the default installation directory and a custom location.
-  - Automatically use the detected installation directory when appropriate.
-  - Download and validate launcher files before installation.
-  - Optionally download the official BeamMP game mod package alongside the Launcher.
-  - Validate `BeamMP.zip` against the SHA-256 digest published with the official GitHub Release before replacing the installed file.
+  - Choose the default installation location or select a custom folder.
+  - Reuse the detected Launcher location when appropriate.
+  - Download and validate Launcher files before installation.
+  - Optionally pre-download the BeamMP game mod package as part of the Launcher installation/update workflow.
 
 - **BeamNG User Folder Detection**
-  - Resolve the active BeamNG user-folder location using the same configuration sources as BeamMP Launcher.
-  - Check the game's `startup.ini`, then `BeamNG.drive.ini`, before falling back to the default profile location.
-  - Support custom folders on other drives and manual folder selection.
-  - Save a manually selected user-folder path in `%LOCALAPPDATA%\BeamMPTools\settings.json`.
-  - Install the mod package into `current\mods\multiplayer\beammp.zip`.
+  - Resolve the BeamNG user folder using the configuration locations also used by BeamMP Launcher.
+  - Check the BeamNG installation's `startup.ini`, then `%LOCALAPPDATA%\BeamNG\BeamNG.drive.ini`, before falling back to the default user-folder location.
+  - Support user folders on other drives.
+  - Allow manual folder selection if automatic detection does not find the folder actually used by the game.
+  - Save a manually selected location in `%LOCALAPPDATA%\BeamMPTools\settings.json`.
+  - Install the mod package to `current\mods\multiplayer\beammp.zip` under the selected/resolved BeamNG user folder.
+
+- **BeamMP Mod Package Pre-download**
+  - Download the latest public `BeamMP.zip` asset from the official BeamMP GitHub Releases.
+  - Verify the downloaded asset against the SHA-256 digest published for that Release before replacing the local file.
+  - Download to a temporary file and only replace the existing package after validation succeeds.
+  - Keep the Launcher’s own version and backend checks intact.
 
 - **Steam Integration**
   - Launch BeamNG.drive through Steam.
-  - Launch BeamMP with Steam integration.
-  - Allow Steam to track BeamNG.drive playtime.
+  - Launch BeamMP while retaining Steam-based BeamNG.drive playtime tracking.
 
 - **Path Management**
-  - Automatically detect installation paths.
-  - Manually specify a BeamMP installation directory when automatic detection fails.
+  - Automatically detect relevant installation paths.
+  - Manually select a BeamMP Launcher installation directory if automatic detection fails.
+  - Manually select the BeamNG user folder when necessary.
 
 - **Logging**
   - Display application activities and operation results.
-  - Provide error information for troubleshooting.
+  - Provide error information to help troubleshoot failed operations.
 
 - **Native Windows Interface**
   - Built with WinUI 3.
@@ -49,63 +57,62 @@ Built with **C# and WinUI 3**, BeamMPTools uses the native Windows Fluent Design
   - Follows Windows light and dark mode settings.
 
 ## Screenshots
-<img width="1426" height="752" alt="app" src="https://github.com/user-attachments/assets/5c477304-cac7-4425-87df-37650018f56f" />
 
-
-
-
+<img width="1426" height="752" alt="BeamMPTools screenshot" src="https://github.com/user-attachments/assets/5c477304-cac7-4425-87df-37650018f56f" />
 
 ## Requirements
 
-- Windows 10 / Windows 11 (depending on the minimum version supported by the application build).
+- Windows 10 / Windows 11 (subject to the minimum Windows version supported by the current build).
 - Steam installed for Steam-based game launching and playtime tracking.
 - BeamNG.drive installed through Steam for the intended Steam integration.
-- Internet connection for downloading or updating BeamMP Launcher and the optional BeamMP game mod package.
+- An internet connection to install/update BeamMP Launcher and, optionally, download the BeamMP game mod package.
 
 ## Usage
 
 ### 1. Environment Detection
 
-Launch BeamMPTools.
+Start BeamMPTools.
 
-The application will scan the system for existing BeamNG.drive and BeamMP installations.
-
-If an installation cannot be detected automatically, you can manually specify the BeamMP installation directory.
+The application scans for installed BeamNG.drive and BeamMP Launcher locations. If the Launcher installation cannot be detected, you can specify its folder manually.
 
 ### 2. Install or Update BeamMP
 
-Select **Install / Update BeamMP**.
+Select **Install / Update BeamMP**, then choose where to install the Launcher:
 
-You will be prompted to choose an installation location:
+- **Default Location** — Uses the detected Launcher directory when available, or the default directory for a new installation.
+- **Custom Location** — Opens the Windows folder picker so you can choose another directory.
 
-- **Default Location** — Uses the detected installation directory when available, or the default BeamMP Launcher directory for a new installation.
-- **Custom Location** — Opens the Windows folder picker so you can select your preferred installation directory.
+Review the selected location and confirm the operation.
 
-Review the selected directory and confirm the operation.
+### 3. Pre-download the BeamMP Game Mod
 
-The **Install / Update BeamMP game mod** option is enabled by default. When selected, BeamMPTools also downloads the latest public `BeamMP.zip` release, verifies its GitHub-published SHA-256 digest, and places it in the active BeamNG user folder at `current/mods/multiplayer/beammp.zip`. BeamMP Launcher performs its own comparison against the current backend build hash when the game starts; if the GitHub Release asset does not match that backend build, the Launcher will update the file normally.
+The **pre-download BeamMP game mod** option is enabled by default. When enabled, BeamMPTools downloads the latest public `BeamMP.zip` Release asset and verifies it against the SHA-256 digest published by GitHub. After validation, the package is installed at:
 
-BeamMPTools resolves the user-folder base path from the BeamNG installation's `startup.ini`, the `%LOCALAPPDATA%\BeamNG\BeamNG.drive.ini` setting, or the default location. You can also select the user-folder base directory manually (or select its `current` subfolder); the choice is saved locally. The game and BeamMP Launcher must be closed while the mod package is replaced.
+```text
+<BeamNG user folder>\current\mods\multiplayer\beammp.zip
+```
 
-### 3. Launch BeamNG.drive
+BeamMPTools resolves the BeamNG user-folder location from the game's `startup.ini`, the `%LOCALAPPDATA%\BeamNG\BeamNG.drive.ini` configuration, or the default location. If the detected location is not the one used by your game, select the correct user folder manually. You may select either the user-folder base directory or its `current` subfolder. The selected location is saved locally in `%LOCALAPPDATA%\BeamMPTools\settings.json`.
 
-Select **Launch BeamNG** to start the game through Steam.
+**Important:** GitHub Release SHA-256 verification confirms that the downloaded file matches the published Release asset. BeamMP Launcher performs its own check against the current mod build hash provided by the BeamMP backend. If the Release asset does not match the backend's current build, the Launcher may download or update the mod package again when it starts. Pre-downloading therefore does not guarantee that the Launcher will skip its own update check.
 
-Steam integration allows your BeamNG.drive playtime to be tracked normally.
+Close BeamNG.drive and BeamMP Launcher before replacing the mod package. If either application is running, the installation may be blocked until it is closed.
 
-### 4. Launch BeamMP
+### 4. Launch BeamNG.drive
 
-Select **Launch BeamMP** to initialize the BeamMP Launcher and start BeamNG.drive through Steam.
+Select **Launch BeamNG** to start the game through Steam. Steam can then track BeamNG.drive playtime normally.
 
-This allows Steam to track your BeamNG.drive playtime while using BeamMP.
+### 5. Launch BeamMP
+
+Select **Launch BeamMP** to initialize BeamMP Launcher and start BeamNG.drive through the Steam-integrated workflow, allowing Steam to track BeamNG.drive playtime while you play BeamMP.
 
 ## Building from Source
 
 ### Development Environment
 
 - Visual Studio with WinUI 3 development support.
-- .NET SDK matching the project's target framework.
-- Windows SDK required by the project.
+- The .NET SDK matching the project's target framework.
+- The Windows SDK required by the project.
 - Windows App SDK.
 
 ### Build Steps
@@ -113,7 +120,7 @@ This allows Steam to track your BeamNG.drive playtime while using BeamMP.
 1. Clone or download this repository.
 2. Open `BeamMPTools.sln` in Visual Studio.
 3. Restore NuGet packages.
-4. Select the `BeamMPTools.App` project as the startup project.
+4. Set `BeamMPTools.App` as the startup project.
 5. Select the appropriate platform configuration, such as `x64`.
 6. Build and run the solution.
 
@@ -126,7 +133,6 @@ BeamMPTools/
 │   │   ├── Views/
 │   │   ├── ViewModels/
 │   │   └── Assets/
-│   │
 │   └── BeamMPTools.Core/
 │       ├── Configuration/
 │       ├── Detection/
@@ -134,7 +140,6 @@ BeamMPTools/
 │       ├── Launching/
 │       ├── Logging/
 │       └── Models/
-│
 ├── BeamMPTools.sln
 └── README.md
 ```
@@ -144,21 +149,17 @@ BeamMPTools/
 
 ## Troubleshooting
 
-If you encounter problems:
-
-1. Check whether BeamNG.drive and Steam are installed correctly.
-2. Verify the BeamMP Launcher installation directory.
-3. Try manually specifying the BeamMP installation directory if automatic detection fails.
-4. Check the BeamNG user-folder path shown in the application. Select it manually if the detected location is not the one used by the game.
-5. Close BeamNG.drive and BeamMP Launcher before installing or updating `BeamMP.zip`.
-6. Check the application log for relevant error messages.
-7. Report reproducible issues with the corresponding error messages.
+1. Make sure BeamNG.drive and Steam are installed correctly.
+2. Verify the BeamMP Launcher installation directory. If necessary, select it manually.
+3. Check the BeamNG user-folder path shown in BeamMPTools. If it differs from the folder used by the game, select the correct folder manually.
+4. Close both BeamNG.drive and BeamMP Launcher before installing or replacing `beammp.zip`.
+5. If BeamMP Launcher downloads the mod package again after pre-download, its backend build hash may differ from the GitHub Release asset. This is part of the Launcher's own update check.
+6. Check the application log for error details.
+7. When reporting an issue, include the relevant log output and steps to reproduce it.
 
 ## Contributing
 
-Bug reports, feature suggestions, and code contributions are welcome.
-
-Please provide clear reproduction steps when reporting bugs.
+Bug reports, feature suggestions, and code contributions are welcome. Please provide clear reproduction steps when reporting bugs.
 
 ## License
 
@@ -166,8 +167,6 @@ See `LICENSE.txt` for licensing terms.
 
 ## Disclaimer
 
-BeamMPTools is an independent community-developed utility.
-
-It is not an official product of BeamMP, BeamNG GmbH, or Valve Corporation.
+BeamMPTools is an independent, community-developed utility. It is not an official product of BeamMP, BeamNG GmbH, or Valve Corporation.
 
 BeamNG.drive, BeamMP, and Steam are trademarks or product names of their respective owners.
