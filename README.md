@@ -19,6 +19,15 @@ Built with **C# and WinUI 3**, BeamMPTools uses the native Windows Fluent Design
   - Choose between the default installation directory and a custom location.
   - Automatically use the detected installation directory when appropriate.
   - Download and validate launcher files before installation.
+  - Optionally download the official BeamMP game mod package alongside the Launcher.
+  - Validate `BeamMP.zip` against the SHA-256 digest published with the official GitHub Release before replacing the installed file.
+
+- **BeamNG User Folder Detection**
+  - Resolve the active BeamNG user-folder location using the same configuration sources as BeamMP Launcher.
+  - Check the game's `startup.ini`, then `BeamNG.drive.ini`, before falling back to the default profile location.
+  - Support custom folders on other drives and manual folder selection.
+  - Save a manually selected user-folder path in `%LOCALAPPDATA%\BeamMPTools\settings.json`.
+  - Install the mod package into `current\mods\multiplayer\beammp.zip`.
 
 - **Steam Integration**
   - Launch BeamNG.drive through Steam.
@@ -50,7 +59,7 @@ Built with **C# and WinUI 3**, BeamMPTools uses the native Windows Fluent Design
 - Windows 10 / Windows 11 (depending on the minimum version supported by the application build).
 - Steam installed for Steam-based game launching and playtime tracking.
 - BeamNG.drive installed through Steam for the intended Steam integration.
-- Internet connection for downloading or updating BeamMP Launcher.
+- Internet connection for downloading or updating BeamMP Launcher and the optional BeamMP game mod package.
 
 ## Usage
 
@@ -72,6 +81,10 @@ You will be prompted to choose an installation location:
 - **Custom Location** — Opens the Windows folder picker so you can select your preferred installation directory.
 
 Review the selected directory and confirm the operation.
+
+The **Install / Update BeamMP game mod** option is enabled by default. When selected, BeamMPTools also downloads the latest public `BeamMP.zip` release, verifies its GitHub-published SHA-256 digest, and places it in the active BeamNG user folder at `current/mods/multiplayer/beammp.zip`. BeamMP Launcher performs its own comparison against the current backend build hash when the game starts; if the GitHub Release asset does not match that backend build, the Launcher will update the file normally.
+
+BeamMPTools resolves the user-folder base path from the BeamNG installation's `startup.ini`, the `%LOCALAPPDATA%\BeamNG\BeamNG.drive.ini` setting, or the default location. You can also select the user-folder base directory manually (or select its `current` subfolder); the choice is saved locally. The game and BeamMP Launcher must be closed while the mod package is replaced.
 
 ### 3. Launch BeamNG.drive
 
@@ -114,12 +127,12 @@ BeamMPTools/
 │   │   └── Assets/
 │   │
 │   └── BeamMPTools.Core/
+│       ├── Configuration/
 │       ├── Detection/
 │       ├── Installation/
 │       ├── Launching/
 │       ├── Logging/
-│       ├── Models/
-│       └── Services/
+│       └── Models/
 │
 ├── BeamMPTools.sln
 └── README.md
@@ -135,8 +148,10 @@ If you encounter problems:
 1. Check whether BeamNG.drive and Steam are installed correctly.
 2. Verify the BeamMP Launcher installation directory.
 3. Try manually specifying the BeamMP installation directory if automatic detection fails.
-4. Check the application log for relevant error messages.
-5. Report reproducible issues with the corresponding error messages.
+4. Check the BeamNG user-folder path shown in the application. Select it manually if the detected location is not the one used by the game.
+5. Close BeamNG.drive and BeamMP Launcher before installing or updating `BeamMP.zip`.
+6. Check the application log for relevant error messages.
+7. Report reproducible issues with the corresponding error messages.
 
 ## Contributing
 
@@ -146,7 +161,7 @@ Please provide clear reproduction steps when reporting bugs.
 
 ## License
 
-See the `LICENSE` file for licensing terms.
+See `LICENSE.txt` for licensing terms.
 
 ## Disclaimer
 

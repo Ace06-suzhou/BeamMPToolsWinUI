@@ -115,7 +115,19 @@
                     <StackPanel Spacing="12">
                         <TextBlock Text="快捷操作" Style="{StaticResource SubtitleTextBlockStyle}" />
                         <TextBlock
-                            Text="所有在工具箱启动的BeamNG/BeamMP均通过Steam记录BeamNG游戏时长，但在游戏期间请勿关闭此程序！"
+                            Text="所有在工具箱启动的 BeamNG / BeamMP 均通过 Steam 记录 BeamNG 游戏时长。"
+                            TextWrapping="Wrap"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                        <CheckBox
+                            x:Name="InstallBeamMPModCheckBox"
+                            Content="安装 / 更新时同时预下载 BeamMP 游戏模组，此功能在启动器提示报错有“Download failed”时使用"
+                            IsChecked="True"
+                            IsEnabled="{Binding IsNotBusy}" />
+
+                        <TextBlock
+                            Text="会预先下载并校验官方模组包。BeamMP Launcher 启动时仍会核对后端版本。若后端哈希不同，将按官方机制更新。"
+                            FontSize="12"
                             TextWrapping="Wrap"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
 
@@ -168,12 +180,14 @@
                             <Button
                 Grid.Column="1"
                 Content="浏览..."
-                Click="ChooseBeamMPInstallPath_Click" />
+                Click="ChooseBeamMPInstallPath_Click"
+                IsEnabled="{Binding IsNotBusy}" />
 
                             <Button
                 Grid.Column="2"
                 Content="自动检测"
-                Click="ResetBeamMPInstallPath_Click" />
+                Click="ResetBeamMPInstallPath_Click"
+                IsEnabled="{Binding IsNotBusy}" />
                         </Grid>
 
                         <TextBlock
@@ -182,6 +196,51 @@
             FontSize="12" />
                     </StackPanel>
                 </Border>
+
+                <Border
+                    Padding="18"
+                    CornerRadius="12"
+                    BorderThickness="1"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                    <StackPanel Spacing="10">
+                        <TextBlock
+                            Text="BeamNG 用户目录"
+                            Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock
+                            Text="{Binding BeamNGUserFolderStatus}"
+                            FontWeight="SemiBold" />
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox
+                                Grid.Column="0"
+                                Text="{Binding BeamNGUserFolderPath, Mode=OneWay}"
+                                IsReadOnly="True"
+                                PlaceholderText="自动检测 BeamNG 用户目录"
+                                VerticalAlignment="Center" />
+                            <Button
+                                Grid.Column="1"
+                                Content="浏览..."
+                                Click="ChooseBeamNGUserFolder_Click"
+                                IsEnabled="{Binding IsNotBusy}" />
+                            <Button
+                                Grid.Column="2"
+                                Content="自动检测"
+                                Click="ResetBeamNGUserFolder_Click"
+                                IsEnabled="{Binding IsNotBusy}" />
+                        </Grid>
+                        <TextBlock
+                            Text="BeamMP.zip 将安装到此目录下的 mods\multiplayer。可选择用户数据根目录，或直接选择 current 文件夹。"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            FontSize="12"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
                 <Border
                     Padding="18"
                     CornerRadius="12"

@@ -4,3 +4,6 @@
 *.user
 *.suo
 *.log
+
+# Published application and setup packages
+artifacts/

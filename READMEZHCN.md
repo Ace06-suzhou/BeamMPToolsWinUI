@@ -18,6 +18,15 @@ BeamMPTools 使用 **C# 和 WinUI 3** 构建，采用原生 Windows Fluent Desig
   - 在默认安装目录和自定义位置之间进行选择。
   - 在适当情况下自动使用检测到的安装目录。
   - 在安装前下载并验证启动器文件。
+  - 可在更新 Launcher 的同时预下载官方 BeamMP 游戏模组包。
+  - 使用官方 GitHub Release 提供的 SHA-256 摘要校验 `BeamMP.zip`，校验通过后才替换目标文件。
+
+- **BeamNG 用户目录检测**
+  - 按照 BeamMP Launcher 使用的配置来源解析 BeamNG 用户目录。
+  - 优先检查游戏目录的 `startup.ini`，然后检查 `BeamNG.drive.ini`，最后回退到默认目录。
+  - 支持自定义磁盘和手动选择用户目录。
+  - 将手动选择的目录保存至 `%LOCALAPPDATA%\BeamMPTools\settings.json`。
+  - 将模组包安装到 `current\mods\multiplayer\beammp.zip`。
 
 - **Steam 集成**
   - 通过 Steam 启动 BeamNG.drive。
@@ -48,7 +57,7 @@ BeamMPTools 使用 **C# 和 WinUI 3** 构建，采用原生 Windows Fluent Desig
 - Windows 10 / Windows 11（取决于应用程序构建所支持的最低版本）。
 - 已安装 Steam，用于基于 Steam 的游戏启动和游戏时长跟踪。
 - 通过 Steam 安装 BeamNG.drive，以实现预期的 Steam 集成。
-- 需要互联网连接，以下载或更新 BeamMP Launcher。
+- 需要互联网连接，以下载或更新 BeamMP Launcher，以及可选的 BeamMP 游戏模组包。
 
 ## 使用方法
 
@@ -70,6 +79,10 @@ BeamMPTools 使用 **C# 和 WinUI 3** 构建，采用原生 Windows Fluent Desig
 - **自定义位置** — 打开 Windows 文件夹选择器，以便您选择首选的安装目录。
 
 检查所选目录并确认操作。
+
+默认勾选的 **同时预下载 BeamMP 游戏模组** 选项会让 BeamMPTools 同时下载最新公开 Release 中的 `BeamMP.zip`，使用 GitHub 发布的 SHA-256 摘要校验后，将其放入当前 BeamNG 用户目录下的 `current/mods/multiplayer/beammp.zip`。BeamMP Launcher 启动游戏时还会独立查询后端当前构建的哈希；如果 Release 文件与后端版本不一致，Launcher 仍会按照官方机制更新模组包。
+
+BeamMPTools 会依次从 BeamNG 游戏目录的 `startup.ini`、`%LOCALAPPDATA%\BeamNG\BeamNG.drive.ini` 和默认位置解析用户目录。若自动检测结果不正确，可以手动选择用户数据根目录，或直接选择其 `current` 子目录。手动选择会保存在本地设置中。替换模组包前，需要关闭 BeamNG.drive 和 BeamMP Launcher。
 
 ### 3. 启动 BeamNG.drive
 
@@ -112,12 +125,12 @@ BeamMPTools/
 │   │   └── Assets/
 │   │
 │   └── BeamMPTools.Core/
+│       ├── Configuration/
 │       ├── Detection/
 │       ├── Installation/
 │       ├── Launching/
 │       ├── Logging/
-│       ├── Models/
-│       └── Services/
+│       └── Models/
 │
 ├── BeamMPTools.sln
 └── README.md
@@ -132,9 +145,11 @@ BeamMPTools/
 
 1. 检查 BeamNG.drive 和 Steam 是否已正确安装。
 2. 验证 BeamMP Launcher 安装目录。
-3. 如果自动检测失败，请尝试手动指定 BeamMP 安装目录。
-4. 检查应用程序日志中的相关错误消息。
-5. 报告可复现的问题，并附上相应的错误消息。
+3. 如果自动检测失败，请手动指定 BeamMP Launcher 安装目录。
+4. 检查界面显示的 BeamNG 用户目录；如果与游戏实际使用的位置不一致，请手动选择。
+5. 安装或更新 `BeamMP.zip` 前，请关闭 BeamNG.drive 和 BeamMP Launcher。
+6. 检查应用程序日志中的错误信息。
+7. 报告可复现的问题，并附上相应的错误消息。
 
 ## 贡献
 
@@ -144,7 +159,7 @@ BeamMPTools/
 
 ## 许可证
 
-许可条款请参阅 `LICENSE` 文件。
+许可条款请参阅 `LICENSE.txt` 文件。
 
 ## 免责声明
 

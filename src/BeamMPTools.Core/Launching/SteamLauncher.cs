@@ -33,7 +33,10 @@ public sealed class SteamLauncher
         return Task.CompletedTask;
     }
 
-    public async Task LaunchBeamMPAsync(string launcherExecutable, CancellationToken cancellationToken = default)
+    public async Task LaunchBeamMPAsync(
+        string launcherExecutable,
+        string? beamNGUserFolderBasePath = null,
+        CancellationToken cancellationToken = default)
     {
         if (!File.Exists(launcherExecutable))
             throw new FileNotFoundException("未找到 BeamMP Launcher 可执行文件。", launcherExecutable);
@@ -48,19 +51,39 @@ public sealed class SteamLauncher
             var startInfo = new ProcessStartInfo
             {
                 FileName = launcherExecutable,
-                Arguments = "--no-launch",
                 WorkingDirectory = workingDirectory,
                 // Preserve the Launcher's normal Windows console/window behavior.
                 UseShellExecute = true
             };
 
+            startInfo.ArgumentList.Add("--no-launch");
+
+            // BeamMP Launcher treats --user-path as the parent of the "current"
+            // directory. MainViewModel passes this argument only for a user override.
+            if (!string.IsNullOrWhiteSpace(beamNGUserFolderBasePath))
+            {
+                string fullUserFolderBase = Path.GetFullPath(beamNGUserFolderBasePath);
+                if (!Directory.Exists(fullUserFolderBase))
+                    throw new DirectoryNotFoundException($"BeamNG 用户目录不存在：{fullUserFolderBase}");
+
+                startInfo.ArgumentList.Add("--user-path");
+                startInfo.ArgumentList.Add(fullUserFolderBase);
+            }
+
             launcherProcess = Process.Start(startInfo)
                 ?? throw new InvalidOperationException("Windows 未能创建 BeamMP Launcher 进程。");
 
-            _logger.Info("已启动 BeamMP Launcher（--no-launch），正在等待客户端初始化…");
+            _logger.Info("已启动 BeamMP Launcher，正在等待客户端初始化…");
         }
         else
         {
+            if (!string.IsNullOrWhiteSpace(beamNGUserFolderBasePath))
+            {
+                launcherProcess.Dispose();
+                throw new InvalidOperationException(
+                    "BeamMP Launcher 已经在运行，无法为现有进程更改 BeamNG 用户目录。请先退出 Launcher，再重新启动 BeamMP。");
+            }
+
             _logger.Info("检测到 BeamMP Launcher 已在运行，将复用现有进程。");
         }
 
